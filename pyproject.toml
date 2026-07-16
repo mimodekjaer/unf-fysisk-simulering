@@ -48,20 +48,17 @@ Issues = "https://github.com/UNF-Science-Camps/FysikCamp2026/issues"
 [project.optional-dependencies]
 # Hurtige kerner. Uden numba kører alt stadig — bare langsommere.
 hurtig = ["numba>=0.57"]
-# Alt hvad der skal til for at bygge notebookene om (se byg/).
-byg = ["numba>=0.57", "pillow>=9.0", "ipython>=8.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/unf_fysisk_simulering"]
 
 [tool.hatch.build.targets.sdist]
-# Kildedistributionen tager også kursusmaterialet og byggeværktøjerne med,
-# så hele emnet kan rekonstrueres fra én tarball.
+# Kildedistributionen tager testene med, så pakken kan verificeres fra
+# tarballen alene. Selve kursusmaterialet ligger i kursus-repoet:
+# https://github.com/UNF-Science-Camps/FysikCamp2026
 include = [
     "/src",
-    "/byg",
     "/tests",
-    "/Numerisk",
     "/README.md",
     "/LICENSE",
 ]

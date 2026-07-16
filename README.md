@@ -93,9 +93,13 @@ Slå en enkelt funktion op med `help(simuler_gillespie)`.
 
 ## Kursusmaterialet
 
-Selve emnet — to Colab-notebooks med 51 opgaver — ligger i `Numerisk/`. De installerer
-pakken med pip i setup-cellen, så eleverne ikke skal uploade filer. Se
-[`Numerisk/README.md`](Numerisk/README.md).
+Selve emnet — to Colab-notebooks med 51 opgaver, opgaveteksterne og de forklarende
+diagrammer — ligger i kursus-repoet
+[UNF-Science-Camps/FysikCamp2026](https://github.com/UNF-Science-Camps/FysikCamp2026).
+Notebookene installerer denne pakke med pip i setup-cellen, så eleverne ikke skal
+uploade filer.
+
+Dette repo er kun **biblioteket**.
 
 ## Udvikling
 
@@ -104,34 +108,48 @@ pyproject.toml
 src/unf_fysisk_simulering/    # selve pakken (det, der ryger på PyPI)
     simulering.py             #   hoved-API
     _kerner.py                #   numba-kerner med ren-Python-fallback
-byg/                          # byggeværktøjer til kursusmaterialet (ikke i pakken)
-    diagrammer.py             #   ~45 forklarende skematikker
-    byg_notebooks.py          #   bygger de to elev-notebooks
-    opgaver_nb1.py            #   opgaveteksterne — REDIGÉR HER, ikke i .ipynb
-    opgaver_nb2.py
 tests/
-    test_simulering.py        #   selvtest: tjekker hver funktion mod fysikken
-    test_spring_rundt.py      #   kan eleverne springe frit rundt i notebookene?
-Numerisk/                     # kursusmaterialet: de færdige notebooks
+    test_simulering.py        #   tjekker hver funktion mod det, fysikken forudsiger
+.github/workflows/
+    test.yml                  #   CI: begge kerne-veje, og at hjulet kan installeres
+    publish.yml               #   udgiver til PyPI på en GitHub Release
 ```
 
 ```bash
-pip install -e ".[byg]"                              # installér til udvikling
+pip install -e ".[hurtig]"                                  # installér til udvikling
 
-python tests/test_simulering.py                      # selvtest af biblioteket
-SIMULERING_INGEN_NUMBA=1 python tests/test_simulering.py    # samme, uden numba
-python tests/test_spring_rundt.py                    # kan eleverne springe frit rundt?
-
-python byg/byg_notebooks.py                          # byg notebookene om
-python byg/diagrammer.py                             # gem diagrammerne som PNG
+python tests/test_simulering.py                             # selvtest (numba aktiv)
+SIMULERING_INGEN_NUMBA=1 python tests/test_simulering.py    # samme, ren Python
 ```
 
-Byg og udgiv:
+### Udgiv en ny version
+
+Uploaden bruger **PyPI Trusted Publishing** — der ligger ingen API-token i repoet.
+Det skal sættes op én gang:
+
+1. På PyPI → *Your projects* → *Publishing* → **Add a pending publisher**:
+
+   | Felt | Værdi |
+   |---|---|
+   | PyPI Project Name | `unf-fysisk-simulering` |
+   | Owner | `mimodekjaer` |
+   | Repository name | `unf-fysisk-simulering` |
+   | Workflow name | `publish.yml` |
+   | Environment name | `pypi` |
+
+2. På GitHub → *Settings* → *Environments* → **New environment** → `pypi`.
+
+Derefter er en udgivelse:
 
 ```bash
-python -m build
-python -m twine upload dist/*
+# 1) sæt SAMME version i pyproject.toml og src/unf_fysisk_simulering/__init__.py
+git commit -am "v0.2.0" && git tag v0.2.0 && git push --follow-tags
+# 2) lav en Release på taggen i GitHub  ->  publish.yml kører
 ```
+
+`publish.yml` nægter at uploade, hvis taggen, `pyproject.toml` og `__init__.py` ikke er
+enige om versionsnummeret. PyPI tillader nemlig ikke, at det samme versionsnummer
+uploades to gange — så en fejl her kan ikke fortrydes.
 
 ## Licens
 

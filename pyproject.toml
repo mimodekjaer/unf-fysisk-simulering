@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "unf-fysisk-simulering"
+version = "0.1.0"
+description = "Simulerings-bibliotek til UNF Fysik Camp, emnet \"Fysisk Simulering\""
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mikkel Modekjær", email = "MikkelMM99@gmail.com" }]
+keywords = [
+    "simulering",
+    "fysik",
+    "undervisning",
+    "monte-carlo",
+    "gillespie",
+    "ising",
+    "tasep",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Danish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.22",
+    "matplotlib>=3.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/UNF-Science-Camps/FysikCamp2026"
+Repository = "https://github.com/UNF-Science-Camps/FysikCamp2026"
+Issues = "https://github.com/UNF-Science-Camps/FysikCamp2026/issues"
+
+[project.optional-dependencies]
+# Hurtige kerner. Uden numba kører alt stadig — bare langsommere.
+hurtig = ["numba>=0.57"]
+# Alt hvad der skal til for at bygge notebookene om (se byg/).
+byg = ["numba>=0.57", "pillow>=9.0", "ipython>=8.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/unf_fysisk_simulering"]
+
+[tool.hatch.build.targets.sdist]
+# Kildedistributionen tager også kursusmaterialet og byggeværktøjerne med,
+# så hele emnet kan rekonstrueres fra én tarball.
+include = [
+    "/src",
+    "/byg",
+    "/tests",
+    "/Numerisk",
+    "/README.md",
+    "/LICENSE",
+]
